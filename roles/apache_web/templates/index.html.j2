@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Server Info</title>
+</head>
+<body>
+  <h1>Server characteristics</h1>
+  <ul>
+    <li>CPU: {{ ansible_processor | join(', ') }}</li>
+    <li>CPU cores: {{ ansible_processor_cores }}</li>
+    <li>RAM (MB): {{ ansible_memtotal_mb }}</li>
+    <li>First HDD size: {{ ansible_devices[ansible_mounts[0].device | split('/') | last | regex_replace('^[0-9]+', '')].size | default('N/A') }}</li>
+    <li>IP address: {{ ansible_default_ipv4.address | default('N/A') }}</li>
+  </ul>
+</body>
+</html>
