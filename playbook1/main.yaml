@@ -1,0 +1,20 @@
+---
+- name: Скачать и распаковать Apache Kafka
+  hosts: localhost
+  become: yes
+  vars:
+    kafka_url: "https://downloads.apache.org/kafka/4.0.1/kafka_2.13-4.0.1.tgz"
+    kafka_unpack_dir: "/opt"
+
+  tasks:
+    - name: Создать папку для Kafka
+      file:
+        path: "{{ kafka_unpack_dir }}/kafka"
+        state: directory
+
+    - name: Скачать и распаковать Kafka
+      unarchive:
+        src: "{{ kafka_url }}"
+        dest: "{{ kafka_unpack_dir }}"
+        remote_src: yes
+        creates: "{{ kafka_unpack_dir }}/kafka/bin"

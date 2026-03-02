@@ -1,0 +1,21 @@
+---
+- name: Настроить динамическое MOTD с IP и hostname
+  hosts: localhost
+  become: yes
+  
+  tasks:
+    - name: Получить hostname и IP-адрес
+      setup:
+
+    - name: Сформировать динамическое приветствие
+      set_fact:
+        custom_motd: |
+          Хост: {{ ansible_hostname }}
+          IP:   {{ ansible_default_ipv4.address }}
+          ----------------------------
+          Хорошего дня, системный администратор!
+
+    - name: Установить MOTD
+      copy:
+        content: "{{ custom_motd }}"
+        dest: /etc/motd

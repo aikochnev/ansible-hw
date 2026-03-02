@@ -1,0 +1,12 @@
+---
+- name: Настроить приветствие MOTD
+  hosts: localhost
+  become: yes
+  vars:
+    custom_motd: "Добро пожаловать в систему! Ansible настроил всё идеально."
+  
+  tasks:
+    - name: Изменить системное приветствие
+      copy:
+        content: "{{ custom_motd }}"
+        dest: /etc/motd

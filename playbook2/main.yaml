@@ -1,0 +1,17 @@
+---
+- name: Установить и настроить tuned
+  hosts: localhost
+  become: yes
+  
+  tasks:
+    - name: Установить tuned из репозитория
+      apt:
+        name: tuned
+        state: present
+        update_cache: yes
+
+    - name: Запустить tuned как сервис
+      systemd:
+        name: tuned
+        state: started
+        enabled: yes
